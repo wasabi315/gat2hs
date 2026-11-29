@@ -31,6 +31,8 @@ library
                       Nf.Spinal
                       Nf.ToSpine
                       Nf.FromSpine
+                      Nf.GenRen
+                      Nf.Norm.Hereditary
                       Everything
     build-depends:    base >=4.21 && <5
                     , containers

@@ -11,3 +11,5 @@ import Nf.Traditional
 import Nf.Spinal
 import Nf.ToSpine
 import Nf.FromSpine
+-- import Nf.Thin
+import Nf.GenRen

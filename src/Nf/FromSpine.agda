@@ -18,6 +18,8 @@ fromSpElim : Tr.Ne Γ A t → Sp.Elim Γ A B t u → Tr.Ne Γ B u
 fromSpSp   : Tr.Ne Γ A t → Sp.Sp Γ A B t u → Tr.Ne Γ B u
 fromSpTyNf : Sp.TyNf Γ i A → Tr.TyNf Γ i A
 
+fromSpNf (Sp.neEl record {var = x; spine = δ} record {var = y; spine = σ}) =
+  Tr.neEl (fromSpSp (Tr.VarNe x) δ) (fromSpSp (Tr.VarNe y) σ)
 fromSpNf (Sp.lam t)      = Tr.lam (fromSpNf t)
 fromSpNf (Sp.pair b t u) = Tr.pair (fromSpTyNf b) (fromSpNf t) (fromSpNf u)
 fromSpNf (Sp.Code a)     = Tr.Code (fromSpTyNf a)
@@ -34,7 +36,8 @@ fromSpSp t (e Sp.,- δ) = fromSpSp (fromSpElim t e) δ
 fromSpTyNf (Sp.Π a b)   = Tr.Π (fromSpTyNf a) (fromSpTyNf b)
 fromSpTyNf (Sp.Σ a b)   = Tr.Σ (fromSpTyNf a) (fromSpTyNf b)
 fromSpTyNf (Sp.U i)     = Tr.U i
-fromSpTyNf (Sp.El x sp) = Tr.El (fromSpSp (Tr.VarNe x) sp)
+fromSpTyNf (Sp.El record {var = x; spine = δ}) =
+  Tr.El (fromSpSp (Tr.VarNe x) δ)
 fromSpTyNf (Sp.Lift a)  = Tr.Lift (fromSpTyNf a)
 
 {-# COMPILE AGDA2HS fromSpNf   #-}
