@@ -13,20 +13,11 @@ open import Haskell.Extra.Erase
 
 --------------------------------------------------------------------------------
 
-record VarSp (@0 Γ : I.Ctx) (@0 A : I.Ty Γ i) (@0 t : I.Tm Γ A) : Type where
-  field
-    @0 {varLvl} : Nat
-    @0 {varTy}  : I.Ty Γ varLvl
-    @0 {varTm}  : I.Tm Γ varTy
-    var         : Var Γ varTy varTm
-    spine       : Sp.Sp Γ varTy A varTm t
-open VarSp public
-{-# COMPILE AGDA2HS VarSp tuple #-}
-
 toSpNf   : Tr.Nf Γ A t → Sp.Nf Γ A t
-toSpNe   : Tr.Ne Γ A t → Sp.Sp Γ A B t u → VarSp Γ B u
+toSpNe   : Tr.Ne Γ A t → Sp.Sp Γ A B t u → Sp.Ne Γ B u
 toSpTyNf : Tr.TyNf Γ i A → Sp.TyNf Γ i A
 
+toSpNf (Tr.neEl t u)   = Sp.neEl (toSpNe t Sp.[]) (toSpNe u Sp.[])
 toSpNf (Tr.lam t)      = Sp.lam (toSpNf t)
 toSpNf (Tr.pair b t u) = Sp.pair (toSpTyNf b) (toSpNf t) (toSpNf u)
 toSpNf (Tr.Code a)     = Sp.Code (toSpTyNf a)
@@ -42,8 +33,7 @@ toSpTyNf (Tr.Π a b)  = Sp.Π (toSpTyNf a) (toSpTyNf b)
 toSpTyNf (Tr.Σ a b)  = Sp.Σ (toSpTyNf a) (toSpTyNf b)
 toSpTyNf (Tr.U i)    = Sp.U i
 toSpTyNf (Tr.Lift a) = Sp.Lift (toSpTyNf a)
-toSpTyNf (Tr.El t)   = case toSpNe t Sp.[] of λ where
-  record {var = x; spine = δ} → Sp.El x δ
+toSpTyNf (Tr.El t)   = Sp.El (toSpNe t Sp.[])
 
 {-# COMPILE AGDA2HS toSpNf   #-}
 {-# COMPILE AGDA2HS toSpNe   #-}

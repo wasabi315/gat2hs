@@ -32,12 +32,14 @@ pattern snd t   = Snd t
 pattern lower t = Lower t
 
 data Nf where
+  NeEl  : Ne Γ (I.U i) t → Ne Γ (I.El t) u → Nf Γ (I.El t) u
   Lam   : Nf (Γ I.▷ A) B t → Nf Γ (I.Π A B) (I.lam t)
   Pair  : TyNf (Γ I.▷ A) i B → Nf Γ A t → Nf Γ (B I.[ I.id I., t ]T) u
         → Nf Γ (I.Σ A B) (I.pair B t u)
   Code  : TyNf Γ i A → Nf Γ (I.U i) (I.Code A)
   Raise : Nf Γ A t → Nf Γ (I.Lift A) (I.raise t)
 
+pattern neEl t u   = NeEl t u
 pattern lam t      = Lam t
 pattern pair B t u = Pair B t u
 pattern raise t    = Raise t

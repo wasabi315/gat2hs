@@ -1,8 +1,10 @@
-open import Agda.Primitive
-open import Agda.Builtin.Equality
-import Agda.Builtin.Equality.Rewrite
-
 module Utils where
+
+open import Agda.Builtin.Equality public
+import Agda.Builtin.Equality.Rewrite
+open import Agda.Primitive public
+open import Agda.Builtin.Nat public
+import Haskell.Prelude
 
 -- 'Resurrect' can be thought of a definitional version of the following record:
 --
@@ -18,3 +20,15 @@ postulate
   Resurrect : @0 Set → Set
   Resurrect≡ : (A : Set) → Resurrect A ≡ A
   {-# REWRITE Resurrect≡ #-}
+
+private variable
+  ℓ : Level
+  a : Set _
+  @0 x y : a
+
+sym : x ≡ y → y ≡ x
+sym refl = refl
+
+tr : (p : @0 a → Set ℓ) → @0 x ≡ y → p x → p y
+tr p refl d = d
+{-# COMPILE AGDA2HS tr #-}

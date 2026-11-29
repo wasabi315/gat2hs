@@ -19,6 +19,5 @@ data Var : (@0 Γ : I.Ctx) (@0 A : I.Ty Γ i) (@0 tᴵ : I.Tm Γ A) → Set wher
   Vs : Var Γ B t → Var (Γ I.▷ A) (B I.[ I.wk ]T) (t I.[ I.wk ])
 {-# COMPILE AGDA2HS Var #-}
 
-pattern vz = Vz
-pattern vs = Vs
-
+pattern vz   = Vz
+pattern vs x = Vs x
