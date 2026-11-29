@@ -21,7 +21,7 @@ data RenSort : Set where
   NEV : (@0 q : RenSort) → @0 q ≡ V → RenSort
 
 variable
-  q : RenSort
+  @0 q : RenSort
 
 pattern NE = NEV V refl
 
@@ -43,7 +43,7 @@ open GenRen public
 Ren = GenRen V
 Nes = GenRen NE
 
-toNe : ∀ {@0 q} → Item q Γ A t → Ne Γ A t
+toNe : Item q Γ A t → Ne Γ A t
 toNe (VarItem x)  = var x
 toNe (NeItem tᴺᵉ) = tᴺᵉ
 
@@ -56,18 +56,18 @@ idGen V  = record { lookup = λ x → VarItem x }
 idGen NE = record { lookup = λ x → NeItem (var x) }
 
 renVar  : Var Γ A t → GenRen q Δ Γ δ → Item q Δ (A I.[ δ ]T) (t I.[ δ ])
-renNe   : Ne Γ A t → GenRen q Δ Γ δ → Ne Δ (A I.[ δ ]T) (t I.[ δ ])
-renNf   : Nf Γ A t → GenRen q Δ Γ δ → Nf Δ (A I.[ δ ]T) (t I.[ δ ])
-renTyNf : TyNf Γ i A → GenRen q Δ Γ δ → TyNf Δ i (A I.[ δ ]T)
+renNe   : ∀ {q} → Ne Γ A t → GenRen q Δ Γ δ → Ne Δ (A I.[ δ ]T) (t I.[ δ ])
+renNf   : ∀ {q} → Nf Γ A t → GenRen q Δ Γ δ → Nf Δ (A I.[ δ ]T) (t I.[ δ ])
+renTyNf : ∀ {q} → TyNf Γ i A → GenRen q Δ Γ δ → TyNf Δ i (A I.[ δ ]T)
 vsItem  : (@0 q : RenSort) → Item q Γ A t
         → Item q (Γ I.▷ B) (A I.[ I.wk ]T) (t I.[ I.wk ])
-vsGen   : GenRen q Δ Γ δ → (@0 A : I.Ty Δ i) → GenRen q (Δ I.▷ A) Γ (δ I.⨾ I.wk)
+vsGen   : GenRen q Δ Γ δ → (@0 A : I.Ty Δ i)
+        → GenRen q (Δ I.▷ A) Γ (δ I.⨾ I.wk)
 wkGen   : (q : RenSort) → GenRen q (Γ I.▷ A) Γ I.wk
-liftGen : GenRen q Δ Γ δ → (@0 A : I.Ty Γ i)
+liftGen : ∀ {q} → GenRen q Δ Γ δ → (@0 A : I.Ty Γ i)
         → GenRen q (Δ I.▷ (A I.[ δ ]T)) (Γ I.▷ A) (δ I.^ A)
 snocGen : GenRen q Δ Γ δ → Item q Δ (A I.[ δ ]T) t
         → GenRen q Δ (Γ I.▷ A) (δ I., t)
-
 
 _,_ = snocGen
 _⁺_ = vsGen

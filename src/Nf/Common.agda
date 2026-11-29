@@ -21,4 +21,3 @@ data Var : (@0 Γ : I.Ctx) (@0 A : I.Ty Γ i) (@0 tᴵ : I.Tm Γ A) → Set wher
 
 pattern vz   = Vz
 pattern vs x = Vs x
-

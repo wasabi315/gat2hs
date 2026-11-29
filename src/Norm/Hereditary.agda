@@ -21,7 +21,7 @@ open I.Vars
 eta : TyNf Γ i A → Nes Δ Γ δ → Ne Δ (A I.[ δ ]T) t
     → Nf Δ (A I.[ δ ]T) t
 eta (Π aᴺᶠ bᴺᶠ) δᴺᵉ tᴺᵉ =
-  tr (λ □ → Nf _ _ □) (sym I.Πη)
+  tr (Nf _ _) (sym I.Πη)
      (lam (eta bᴺᶠ (δᴺᵉ ^ _)
      (app (tᴺᵉ [ wkGen NE ]Ne) (eta aᴺᶠ (δᴺᵉ ⁺ _) (var vz)))))
 eta (Σ aᴺᶠ bᴺᶠ) δᴺᵉ tᴺᵉ =
