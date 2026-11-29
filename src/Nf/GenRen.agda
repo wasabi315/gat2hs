@@ -14,6 +14,10 @@ import Syntax as I
 open import Nf.Common as Nf
 open import Nf.Traditional as Nf
 
+{-# FOREIGN AGDA2HS
+import Prelude hiding ( lookup )
+#-}
+
 open I.Vars
 
 data RenSort : Set where
@@ -70,13 +74,20 @@ snocGen : GenRen q Δ Γ δ → Item q Δ (A I.[ δ ]T) t
         → GenRen q Δ (Γ I.▷ A) (δ I., t)
 
 _,_ = snocGen
+{-# INLINE _,_ #-}
 _⁺_ = vsGen
+{-# INLINE _⁺_ #-}
 _^_ = liftGen
+{-# INLINE _^_ #-}
 
 _[_]Var  = renVar
+{-# INLINE _[_]Var #-}
 _[_]Ne   = renNe
+{-# INLINE _[_]Ne #-}
 _[_]Nf   = renNf
+{-# INLINE _[_]Nf #-}
 _[_]TyNf = renTyNf
+{-# INLINE _[_]TyNf #-}
 
 snocGen' : GenRen q Δ Γ δ → Item q Δ (A I.[ δ ]T) t
          → Var (Γ I.▷ A) B u

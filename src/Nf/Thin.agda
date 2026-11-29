@@ -1,12 +1,19 @@
+-- Optimised (but still unique) encoding of thinnings (identity and single
+-- weakening do not need access to the context at runtime)
+module Nf.Thin where
+
+{-# FOREIGN AGDA2HS
+
+{-# LANGUAGE ImportQualifiedPost #-}
+{-# LANGUAGE LambdaCase #-}
+
+#-}
+
 open import Utils
 
 import Syntax as I
 open import Nf.Common as Nf
 open import Nf.Traditional as Nf
-
--- Optimised (but still unique) encoding of thinnings (identity and single
--- weakening do not need access to the context at runtime)
-module Nf.Thin where
 
 open I.Vars
 
@@ -40,6 +47,7 @@ liftTh (wks δᵀʰ) A = wks (δᵀʰ ^' A)
 
 thinVar : Var Γ A t → Thin Δ Γ δ → Var Δ (A I.[ δ ]T) (t I.[ δ ])
 _[_]Var = thinVar
+{-# INLINE _[_]Var #-}
 
 thinVar x      id               = x
 thinVar x      (wks wk')        = vs x
@@ -51,8 +59,11 @@ thinNe   : Ne Γ A t → Thin Δ Γ δ → Ne Δ (A I.[ δ ]T) (t I.[ δ ])
 thinNf   : Nf Γ A t → Thin Δ Γ δ → Nf Δ (A I.[ δ ]T) (t I.[ δ ])
 thinTyNf : TyNf Γ i A → Thin Δ Γ δ → TyNf Δ i (A I.[ δ ]T)
 _[_]Ne   = thinNe
+{-# INLINE _[_]Ne #-}
 _[_]Nf   = thinNf
+{-# INLINE _[_]Nf #-}
 _[_]TyNf = thinTyNf
+{-# INLINE _[_]TyNf #-}
 
 thinNe (var x)       δᵀʰ = var (x [ δᵀʰ ]Var)
 thinNe (app tᴺᵉ uᴺᶠ) δᵀʰ = app (tᴺᵉ [ δᵀʰ ]Ne) (uᴺᶠ [ δᵀʰ ]Nf)
